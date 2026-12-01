@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Bloqueia qualquer conexão com endereços externos -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171c1a" media="(prefers-color-scheme: dark)">
+  <title>Semana de Oração</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone-192.png">
+  <link rel="apple-touch-icon" href="icone-192.png">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="miolo">
+      <div class="titulo-linha">
+        <h1>Semana de Oração</h1>
+        <button type="button" id="btn-ajustes" class="botao suave">Ajustes</button>
+      </div>
+      <p id="aviso-offline" class="aviso-offline" role="status" hidden>Sem internet. O aplicativo continua funcionando neste aparelho.</p>
+      <div id="abas" class="abas" role="tablist" aria-label="Dias da semana"></div>
+    </div>
+  </header>
+
+  <main class="miolo">
+    <p id="alerta" class="alerta" role="alert" hidden></p>
+    <section id="painel" role="tabpanel" tabindex="0">
+      <div class="dia-linha">
+        <div>
+          <h2 id="dia-titulo"></h2>
+          <p id="dia-resumo" class="secundario"></p>
+        </div>
+        <button type="button" id="btn-adicionar" class="botao principal">Adicionar pessoa</button>
+      </div>
+      <ul id="lista" class="lista"></ul>
+      <p id="vazio" class="vazio" hidden>Nenhuma pessoa adicionada para este dia.</p>
+    </section>
+    <noscript><p class="alerta">Ative o JavaScript para usar o aplicativo.</p></noscript>
+  </main>
+
+  <div id="salvo" class="salvo" role="status" aria-live="polite"></div>
+
+  <!-- Cadastro de pessoa -->
+  <dialog id="dlg-pessoa" aria-labelledby="pessoa-titulo">
+    <form id="form-pessoa" novalidate>
+      <h2 id="pessoa-titulo"></h2>
+      <p id="pessoa-erro" class="alerta" role="alert" hidden></p>
+
+      <label for="nome">Nome da pessoa</label>
+      <input id="nome" name="nome" type="text" required maxlength="120" autocomplete="off" autocapitalize="words">
+
+      <label for="categoria">Categoria</label>
+      <select id="categoria" name="categoria" required></select>
+
+      <fieldset id="campos-igreja" hidden disabled>
+        <legend class="so-leitor">Dados da igreja</legend>
+        <label for="igreja">Nome da igreja</label>
+        <input id="igreja" name="igreja" type="text" maxlength="160" autocomplete="off">
+        <label for="grupo">Grupo de assistência</label>
+        <select id="grupo" name="grupo"></select>
+        <button type="button" id="btn-gerir-grupos" class="botao link">Editar lista de grupos</button>
+      </fieldset>
+
+      <div id="campos-texto" hidden>
+        <label for="motivos">Motivos de oração</label>
+        <textarea id="motivos" name="motivos" rows="4"></textarea>
+        <label for="observacao">Observação</label>
+        <textarea id="observacao" name="observacao" rows="3"></textarea>
+      </div>
+
+      <div class="acoes">
+        <button type="button" id="btn-cancelar" class="botao suave">Cancelar</button>
+        <button type="submit" class="botao principal">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Ajustes: grupos e cópia de segurança -->
+  <dialog id="dlg-ajustes" aria-labelledby="ajustes-titulo">
+    <h2 id="ajustes-titulo">Ajustes</h2>
+
+    <h3>Grupos de assistência</h3>
+    <p id="grupos-erro" class="alerta" role="alert" hidden></p>
+    <form id="form-grupo" class="linha-grupo" novalidate>
+      <label for="novo-grupo" class="so-leitor">Nome do novo grupo</label>
+      <input id="novo-grupo" type="text" maxlength="80" placeholder="Nome do novo grupo" autocomplete="off">
+      <button type="submit" class="botao principal">Adicionar</button>
+    </form>
+    <ul id="lista-grupos" class="lista-grupos"></ul>
+    <p id="sem-grupos" class="secundario">Nenhum grupo cadastrado.</p>
+
+    <h3>Cópia de segurança</h3>
+    <p class="secundario">Os dados ficam somente neste navegador. Se os dados do navegador forem apagados ou você trocar de aparelho, só uma cópia permite recuperá-los. O arquivo não é protegido por senha: guarde em local seguro.</p>
+    <div class="acoes inicio">
+      <button type="button" id="btn-exportar" class="botao suave">Baixar cópia</button>
+      <button type="button" id="btn-importar" class="botao suave">Restaurar cópia</button>
+      <input type="file" id="arquivo" accept=".json,application/json" hidden>
+    </div>
+
+    <div class="acoes">
+      <button type="button" id="btn-fechar-ajustes" class="botao principal">Concluir</button>
+    </div>
+  </dialog>
+
+  <!-- Confirmação -->
+  <dialog id="dlg-confirmar" aria-labelledby="confirmar-texto">
+    <p id="confirmar-texto"></p>
+    <div class="acoes">
+      <button type="button" id="btn-nao" class="botao suave">Voltar</button>
+      <button type="button" id="btn-sim" class="botao perigo">Confirmar</button>
+    </div>
+  </dialog>
+
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
